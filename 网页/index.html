@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小杨 | 网络与新媒体个人作品集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1e42 50%, #2e1065 100%);
+            color: #e2e8f0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(137, 86, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(137, 86, 255, 0.2);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4f46e5, #a855f7, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-menu li a {
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-menu li a:hover {
+            color: #06b6d4;
+        }
+
+        .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+            transition: width 0.3s;
+        }
+
+        .nav-menu li a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 14px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .banner {
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            margin-bottom: 24px;
+        }
+
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(137, 86, 255, 0.3);
+            box-shadow: 0 0 30px rgba(137, 86, 255, 0.25);
+            display: block;
+        }
+
+        .avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: rgba(79, 70, 229, 0.9);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            border: 2px solid #fff;
+        }
+
+        #avatarInput {
+            display: none;
+        }
+
+        .banner h1 {
+            font-size: 2.6rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #06b6d4, #a855f7, #4f46e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .major {
+            font-size: 1.2rem;
+            color: #06b6d4;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .intro {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 90px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 55px;
+            background: linear-gradient(90deg, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(137, 86, 255, 0.15);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(137, 86, 255, 0.15);
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        .edu-card {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .edu-card h3 {
+            color: #06b6d4;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.08rem;
+            color: #e2e8f0;
+            margin-bottom: 35px;
+            line-height: 1.9;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            padding: 10px 20px;
+            background: rgba(79, 70, 229, 0.15);
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            color: #a5b4fc;
+            border-radius: 50px;
+            font-size: 0.95rem;
+        }
+
+        .skill-detail {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .skill-box {
+            padding: 25px;
+        }
+
+        .skill-box h3 {
+            color: #06b6d4;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .intern-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .intern-card {
+            padding: 30px;
+            border-left: 4px solid #4f46e5;
+        }
+
+        .intern-card h3 {
+            font-size: 1.25rem;
+        }
+
+        .intern-company {
+            color: #06b6d4;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .intern-desc li {
+            margin-bottom: 6px;
+            margin-left: 20px;
+            color: #cbd5e1;
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            padding: 28px;
+        }
+
+        .project-card h3 {
+            color: #a855f7;
+            margin-bottom: 12px;
+        }
+
+        .award-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .award-item {
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            border-left: 4px solid #06b6d4;
+        }
+
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .cert-item {
+            padding: 12px 22px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 8px;
+            color: #06b6d4;
+        }
+
+        .self-eval {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.08rem;
+            line-height: 1.9;
+        }
+
+        /* 作品区域 */
+        .work-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .work-card {
+            overflow: hidden;
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(137, 86, 255, 0.15);
+        }
+
+        .work-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .work-video {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .work-info {
+            padding: 24px;
+        }
+
+        .work-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .work-desc {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        .work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .work-tag {
+            padding: 4px 10px;
+            background: rgba(168, 85, 247, 0.1);
+            color: #d8b4fe;
+            font-size: 0.85rem;
+            border-radius: 6px;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .contact-item {
+            margin: 18px 0;
+            font-size: 1.08rem;
+        }
+
+        .contact-item strong {
+            color: #06b6d4;
+        }
+
+        .qrcode {
+            width: 160px;
+            height: 160px;
+            margin: 25px auto;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.15);
+        }
+
+        .footer {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 35px 0;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #94a3b8;
+            border-top: 1px solid rgba(137, 86, 255, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="container nav-container">
+        <div class="logo">小杨的作品集</div>
+        <ul class="nav-menu">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#skill">技能详情</a></li>
+            <li><a href="#internship">实习经历</a></li>
+            <li><a href="#project">项目经历</a></li>
+            <li><a href="#portfolio">作品集</a></li>
+            <li><a href="#contact">联系方式</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="banner" id="home">
+    <div class="container">
+        <div class="avatar-wrapper" id="avatarWrapper">
+            <img class="avatar" id="avatarPreview" alt="头像" src="https://picsum.photos/200/200?random=1">
+            <div class="avatar-edit">+</div>
+        </div>
+        <input type="file" id="avatarInput" accept="image/*">
+
+        <h1>小杨</h1>
+        <p class="major">深圳大学传播学院 | 网络与新媒体专业</p>
+        <p class="intro">热爱内容创作、新媒体运营与视频制作，性格开朗活泼，善于沟通与团队协作，用创意和执行力打造优质新媒体作品。</p>
+    </div>
+</section>
+
+<section class="section education">
+    <div class="container">
+        <h2 class="section-title">教育经历</h2>
+        <div class="card edu-card">
+            <h3>深圳大学 | 传播学院</h3>
+            <p>网络与新媒体专业 | 本科在读</p>
+            <p>主修课程：新媒体内容创作、数字传播、视频制作、视觉设计、新媒体运营、AI内容创作</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-content">
+            <p class="about-text">
+                我是小杨，就读于深圳大学传播学院网络与新媒体专业。性格开朗活泼，待人热情，具备良好的沟通能力与团队协作能力。<br><br>
+                我擅长新媒体内容策划、电商运营、视频脚本创作、拍摄剪辑、公众号排版与AI辅助创作。拥有多段实习经验，熟悉新媒体全流程工作，注重创意表达与用户体验，乐于不断学习行业新知识与新技能，用心做好每一个内容项目。
+            </p>
+            <div class="skills">
+                <span class="skill-tag">新媒体运营</span>
+                <span class="skill-tag">电商运营</span>
+                <span class="skill-tag">视频策划制作</span>
+                <span class="skill-tag">脚本创作</span>
+                <span class="skill-tag">公众号排版</span>
+                <span class="skill-tag">AI内容创作</span>
+                <span class="skill-tag">摄影拍摄</span>
+                <span class="skill-tag">内容策划</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="skill">
+    <div class="container">
+        <h2 class="section-title">专业技能详情</h2>
+        <div class="skill-detail">
+            <div class="card skill-box">
+                <h3>📱 新媒体运营</h3>
+                <p>公众号/小红书/抖音全平台运营、内容策划、选题规划、粉丝增长、数据复盘与优化策略。</p>
+            </div>
+            <div class="card skill-box">
+                <h3>🎬 视频制作</h3>
+                <p>Pr/Ae剪映专业剪辑、脚本创作、拍摄、字幕包装、特效制作，熟悉短视频全流程制作。</p>
+            </div>
+            <div class="card skill-box">
+                <h3>🎨 设计创作</h3>
+                <p>PS/Canva设计、公众号排版、海报制作、视觉排版、品牌视觉基础设计。</p>
+            </div>
+            <div class="card skill-box">
+                <h3>🤖 AI工具</h3>
+                <p>AI文案生成、AI绘画、AI视频生成、智能剪辑工具，高效提升创作质量与效率。</p>
+            </div>
+            <div class="card skill-box">
+                <h3>📊 数据分析</h3>
+                <p>微信公众号后台、短视频平台数据分析、用户画像分析、内容效果复盘。</p>
+            </div>
+            <div class="card skill-box">
+                <h3>💻 基础开发</h3>
+                <p>HTML+CSS基础、网页制作、个人作品集开发、简单交互效果实现。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section internship" id="internship">
+    <div class="container">
+        <h2 class="section-title">实习经历</h2>
+        <div class="intern-list">
+            <div class="card intern-card">
+                <h3>电商运营实习生</h3>
+                <p class="intern-company">新媒体电商公司</p>
+                <ul class="intern-desc">
+                    <li>负责品牌店铺商品文案撰写、产品卖点提炼与图文排版优化</li>
+                    <li>协助完成短视频带货脚本、封面制作与流量投放跟踪</li>
+                    <li>参与店铺活动策划，提升商品点击率与转化率，月度曝光量提升25%</li>
+                    <li>整理用户数据反馈，优化内容方向与运营策略</li>
+                </ul>
+            </div>
+            <div class="card intern-card">
+                <h3>视频内容制作实习生</h3>
+                <p class="intern-company">报业集团新媒体中心</p>
+                <ul class="intern-desc">
+                    <li>独立完成新闻类、科普类短视频的脚本创作、主题策划与分镜设计</li>
+                    <li>参与现场拍摄、素材整理与后期剪辑、字幕、配乐全流程制作</li>
+                    <li>制作发布短视频20+条，多条内容获得平台推荐，总播放量超50万</li>
+                    <li>配合团队完成新媒体专题内容策划与视觉包装</li>
+                </ul>
+            </div>
+            <div class="card intern-card">
+                <h3>公众号运营实习生</h3>
+                <p class="intern-company">深圳大学校园官方公众号</p>
+                <ul class="intern-desc">
+                    <li>负责日常推文选题、文案撰写、排版设计与发布工作</li>
+                    <li>策划校园专题系列内容，提升阅读量与粉丝活跃度</li>
+                    <li>统计后台数据，分析用户偏好，优化推文结构与封面设计</li>
+                    <li>协助运营校园活动宣传、直播预告与互动话题策划</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="project">
+    <div class="container">
+        <h2 class="section-title">项目经历</h2>
+        <div class="project-list">
+            <div class="card project-card">
+                <h3>校园新媒体专题项目</h3>
+                <p class="work-desc">主导毕业季、校园文化节等大型专题策划，负责全流程内容创作、宣传推广，累计阅读量10W+。</p>
+            </div>
+            <div class="card project-card">
+                <h3>个人短视频IP打造</h3>
+                <p class="work-desc">独立策划校园生活类短视频，从选题、拍摄到剪辑运营，粉丝稳步增长，作品多次登上热门。</p>
+            </div>
+            <div class="card project-card">
+                <h3>新媒体品牌运营实战</h3>
+                <p class="work-desc">团队项目：从0到1搭建品牌新媒体账号，完成定位、内容矩阵、运营规划，实现高质量冷启动。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">获奖荣誉</h2>
+        <div class="award-list">
+            <div class="card award-item">校级新媒体创意大赛 三等奖</div>
+            <div class="card award-item">校园新媒体优秀运营个人</div>
+            <div class="card award-item">专业学习优秀奖学金</div>
+            <div class="card award-item">短视频创作大赛 优秀奖</div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">证书资质</h2>
+        <div class="cert-list">
+            <div class="cert-item">新媒体运营师（初级）</div>
+            <div class="cert-item">视频剪辑专业证书</div>
+            <div class="cert-item">普通话二级甲等</div>
+            <div class="cert-item">计算机二级证书</div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">自我评价</h2>
+        <div class="card self-eval">
+            我具备扎实的网络与新媒体专业能力，拥有丰富的实习与项目经验，擅长内容创作、视频制作与新媒体运营。性格开朗活泼，学习能力强，善于团队协作，能快速适应新媒体行业变化。未来将持续深耕内容领域，用创意与技术打造更有价值的新媒体作品。
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 作品集区域：你可以自己放图片/视频 ===================== -->
+<section class="section" id="portfolio">
+    <div class="container">
+        <h2 class="section-title">个人作品集</h2>
+        <div class="work-list">
+
+            <!-- 作品1：放图片 → 改 work1.jpg -->
+            <div class="card work-card">
+                <img class="work-img" src="work1.jpg" alt="作品1">
+                <div class="work-info">
+                    <h3 class="work-title">电商品牌内容全案</h3>
+                    <p class="work-desc">包含产品文案、图文排版、短视频脚本、活动策划的完整新媒体运营方案。</p>
+                    <div class="work-tags">
+                        <span class="work-tag">电商运营</span>
+                        <span class="work-tag">内容策划</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 作品2：放图片 → 改 work2.jpg -->
+            <div class="card work-card">
+                <img class="work-img" src="work2.jpg" alt="作品2">
+                <div class="work-info">
+                    <h3 class="work-title">新闻纪实短视频系列</h3>
+                    <p class="work-desc">独立完成脚本、拍摄、剪辑、包装的高质量纪实类短视频作品。</p>
+                    <div class="work-tags">
+                        <span class="work-tag">视频制作</span>
+                        <span class="work-tag">脚本创作</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 作品3：放视频 → 改 work3.mp4 -->
+            <div class="card work-card">
+                <video class="work-video" controls muted>
+                    <source src="work3.mp4" type="video/mp4">
+                </video>
+                <div class="work-info">
+                    <h3 class="work-title">校园公众号品牌运营</h3>
+                    <p class="work-desc">负责推文排版、选题策划、视觉设计与粉丝增长，打造高质量校园内容平台。</p>
+                    <div class="work-tags">
+                        <span class="work-tag">公众号运营</span>
+                        <span class="work-tag">排版设计</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 作品4：放图片 → 改 work4.jpg -->
+            <div class="card work-card">
+                <img class="work-img" src="work4.jpg" alt="作品4">
+                <div class="work-info">
+                    <h3 class="work-title">AI创意内容创作集</h3>
+                    <p class="work-desc">使用AI工具完成文案生成、海报设计、短视频创意，提升创作效率与创意质量。</p>
+                    <div class="work-tags">
+                        <span class="work-tag">AI创作</span>
+                        <span class="work-tag">创意设计</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container">
+        <h2 class="section-title">联系方式</h2>
+        <div class="card contact-content">
+            <div class="contact-item">
+                <strong>邮箱：</strong>xiaoyang2025@163.com
+            </div>
+            <div class="contact-item">
+                <strong>微信：</strong>扫描下方二维码添加
+            </div>
+            <img class="qrcode" src="https://picsum.photos/200/200?random=3" alt="微信二维码">
+            <div class="contact-item">
+                <strong>GitHub：</strong> github.com/xiaoyang
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 小杨 | 深圳大学传播学院网络与新媒体专业 | 个人作品集</p>
+    </div>
+</footer>
+
+<script>
+    // 导航栏
+    window.addEventListener('scroll', function () {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+            navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+        } else {
+            navbar.style.background = 'rgba(15, 23, 42, 0.85)';
+            navbar.style.boxShadow = 'none';
+        }
+    });
+
+    // 头像上传
+    const avatarWrapper = document.getElementById('avatarWrapper');
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarPreview = document.getElementById('avatarPreview');
+
+    avatarWrapper.addEventListener('click', () => {
+        avatarInput.click();
+    });
+
+    avatarInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                avatarPreview.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+</body>
+</html>
